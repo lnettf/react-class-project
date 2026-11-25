@@ -1,8 +1,8 @@
 import { Link, NavLink, Route, Routes } from "react-router";
 import styles from "../Exercises.module.css";
-import { Exercise1Routes } from "./Exercise1Routes";
-import { Exercise2UserDetail } from "./Exercise2UserDetail";
-import { Exercise3SearchParams } from "./Exercise3SearchParams";
+import { Exercise1Routes } from "./solved/Exercise1Routes";
+import { Exercise2UserDetail } from "./solved/Exercise2UserDetail";
+import { Exercise3SearchParams } from "./solved/Exercise3SearchParams";
 
 /*
   INTRODUCCIÓN A REACT ROUTER

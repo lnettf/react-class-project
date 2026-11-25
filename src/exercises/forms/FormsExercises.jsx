@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import styles from "../Exercises.module.css";
-import { Exercise1BasicForm } from "./Exercise1BasicForm";
-import { Exercise2DynamicForm } from "./Exercise2DynamicForm";
+import { Exercise1BasicForm } from "./solved/Exercise1BasicForm";
+import { Exercise2DynamicForm } from "./solved/Exercise2DynamicForm";
 
 /*
   INTRODUCCIÓN A LOS FORMULARIOS EN REACT
