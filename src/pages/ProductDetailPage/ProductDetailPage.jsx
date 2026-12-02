@@ -1,55 +1,22 @@
-import { Link, useNavigate, useParams } from "react-router";
+import { Link, useParams } from "react-router";
+import { PRODUCTS_URL } from "../../api";
 import { useFetch } from "../../hooks/useFetch";
-import { ProductCard } from "../../components/ProductCard/ProductCard";
+import { BackButton } from "../../components/BackButton/BackButton";
 import { ErrorMessage, Loading } from "../../components/FetchStatus/FetchStatus";
-
-const PRODUCTS_URL = "https://dummyjson.com/products";
-
-// Reto extra: otros productos de la misma categoría
-const RelatedProducts = ({ category, currentId }) => {
-  const { data } = useFetch(`${PRODUCTS_URL}/category/${category}?limit=5`);
-  const related = (data?.products ?? []).filter((p) => p.id !== currentId).slice(0, 4);
-
-  if (related.length === 0) return null;
-
-  return (
-    <section className="mt-12">
-      <h2 className="mb-4 text-xl font-bold">También te puede interesar</h2>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {related.map((product) => (
-          <ProductCard key={product.id} product={product} to={`/productos/${product.id}`} />
-        ))}
-      </div>
-    </section>
-  );
-};
+import { RelatedProducts } from "./RelatedProducts";
 
 export const ProductDetailPage = () => {
   const { productId } = useParams();
-  const navigate = useNavigate();
   const { data: product, isLoading, error } = useFetch(`${PRODUCTS_URL}/${productId}`);
-
-  // navigate(-1) vuelve a la página anterior CON su ?q=; un Link a /productos lo perdería
-  const backButton = (
-    <button
-      type="button"
-      onClick={() => navigate(-1)}
-      className="mb-6 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200"
-    >
-      ← Volver
-    </button>
-  );
 
   if (isLoading) return <Loading />;
 
   if (error) {
     return (
-      <section>
-        {backButton}
-        <ErrorMessage>
-          {error.status === 404 ? "Producto no encontrado" : error.message}
-        </ErrorMessage>
-        <Link to="/productos" className="mt-4 inline-block text-indigo-600 hover:underline">
+      <section className="flex flex-col items-start gap-4">
+        <BackButton />
+        <ErrorMessage>{error.status === 404 ? "Producto no encontrado" : error.message}</ErrorMessage>
+        <Link to="/productos" className="text-indigo-600 hover:underline">
           Ver todos los productos
         </Link>
       </section>
@@ -61,7 +28,9 @@ export const ProductDetailPage = () => {
 
   return (
     <section>
-      {backButton}
+      <div className="mb-6">
+        <BackButton />
+      </div>
 
       <div className="grid gap-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:grid-cols-2">
         <div className="flex items-center justify-center rounded-xl bg-slate-50 p-6">

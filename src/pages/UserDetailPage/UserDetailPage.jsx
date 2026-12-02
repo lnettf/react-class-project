@@ -1,8 +1,9 @@
 import { useNavigate, useParams } from "react-router";
+import { USERS_URL } from "../../api";
 import { useFetch } from "../../hooks/useFetch";
+import { Avatar } from "../../components/Avatar/Avatar";
+import { BackButton } from "../../components/BackButton/BackButton";
 import { ErrorMessage, Loading } from "../../components/FetchStatus/FetchStatus";
-
-const USERS_URL = "https://jsonplaceholder.typicode.com/users";
 
 const buttonClass =
   "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40";
@@ -26,9 +27,7 @@ export const UserDetailPage = () => {
   return (
     <section>
       <div className="mb-6 flex flex-wrap gap-2">
-        <button type="button" className={buttonClass} onClick={() => navigate(-1)}>
-          ← Atrás
-        </button>
+        <BackButton />
         <span className="flex-1" />
         <button
           type="button"
@@ -51,9 +50,7 @@ export const UserDetailPage = () => {
       {!isLoading && user && (
         <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="mb-6 flex items-center gap-4">
-            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-indigo-100 text-2xl font-bold text-indigo-700">
-              {user.name[0]}
-            </span>
+            <Avatar name={user.name} size="lg" />
             <div>
               <h1 className="text-2xl font-bold">{user.name}</h1>
               <p className="text-slate-500">@{user.username}</p>

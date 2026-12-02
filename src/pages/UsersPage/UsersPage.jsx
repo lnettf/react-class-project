@@ -1,26 +1,18 @@
-import { Link, useSearchParams } from "react-router";
+import { Link } from "react-router";
+import { USERS_URL } from "../../api";
 import { useFetch } from "../../hooks/useFetch";
 import { useDebounce } from "../../hooks/useDebounce";
+import { useSearchParam } from "../../hooks/useSearchParam";
 import { UserCard } from "../../components/UserCard/UserCard";
 import { SearchBar } from "../../components/SearchBar/SearchBar";
 import { EmptyMessage, ErrorMessage, Loading } from "../../components/FetchStatus/FetchStatus";
 
-const USERS_URL = "https://jsonplaceholder.typicode.com/users";
-
 export const UsersPage = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const search = searchParams.get("q") ?? "";
+  const [search, setSearch] = useSearchParam("q");
   const debouncedSearch = useDebounce(search, 300);
 
-  const { data, isLoading, error } = useFetch(
-    `${USERS_URL}?q=${encodeURIComponent(debouncedSearch)}`,
-  );
+  const { data, isLoading, error } = useFetch(`${USERS_URL}?q=${encodeURIComponent(debouncedSearch)}`);
   const users = data ?? [];
-
-  const handleSearch = (e) => {
-    const value = e.target.value;
-    setSearchParams(value ? { q: value } : {}, { replace: true });
-  };
 
   return (
     <section>
@@ -36,7 +28,7 @@ export const UsersPage = () => {
 
       <SearchBar
         value={search}
-        onChange={handleSearch}
+        onChange={(e) => setSearch(e.target.value)}
         placeholder="Buscar usuarios (ej: lean)"
         status={isLoading ? "Buscando..." : `${users.length} usuarios`}
       />

@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { UserForm } from "./UserForm";
+import { USERS_URL } from "../../api";
+import { useForm } from "../../hooks/useForm";
 import { ErrorMessage } from "../../components/FetchStatus/FetchStatus";
-
-const USERS_URL = "https://jsonplaceholder.typicode.com/users";
+import { UserForm } from "./UserForm";
 
 const INITIAL_FORM = {
   name: "",
@@ -23,31 +23,20 @@ const validate = (form) => {
 };
 
 export const NewUserPage = () => {
-  // TODO el formulario en UN solo estado
-  const [form, setForm] = useState(INITIAL_FORM);
-  const [errors, setErrors] = useState({});
+  // Valores, errores y handleChange salen del custom hook
+  const { values, errors, handleChange, isValid, reset } = useForm(INITIAL_FORM, validate);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
   const [createdUser, setCreatedUser] = useState(null);
 
-  // UN solo handleChange: la clave sale del `name` del input (también checkbox y select)
-  const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
-    setForm((prev) => ({ ...prev, [name]: type === "checkbox" ? checked : value }));
-  };
-
   const handleReset = () => {
-    setForm(INITIAL_FORM);
-    setErrors({});
+    reset();
     setSubmitError(null);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    const newErrors = validate(form);
-    setErrors(newErrors);
-    if (Object.keys(newErrors).length > 0) return;
+    if (!isValid()) return;
 
     setIsSubmitting(true);
     setSubmitError(null);
@@ -56,12 +45,12 @@ export const NewUserPage = () => {
       const res = await fetch(USERS_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify(values),
       });
       if (!res.ok) throw new Error(`Error ${res.status} al crear el usuario`);
       // jsonplaceholder no guarda nada de verdad: siempre devuelve id 11
       setCreatedUser(await res.json());
-      setForm(INITIAL_FORM);
+      reset();
     } catch (err) {
       setSubmitError(err.message);
     } finally {
@@ -91,7 +80,7 @@ export const NewUserPage = () => {
         )}
 
         <UserForm
-          values={form}
+          values={values}
           errors={errors}
           onChange={handleChange}
           onSubmit={handleSubmit}

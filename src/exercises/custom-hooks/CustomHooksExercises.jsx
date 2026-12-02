@@ -14,13 +14,12 @@ import { Exercise1UseToggle } from "./Exercise1UseToggle";
     (nunca dentro de un if, un bucle o un onClick).
   - Cada componente que lo usa tiene SU PROPIO estado: se comparte la lógica, no los datos.
 
-  Antes:
-    const [open, setOpen] = useState(false)
+  Antes (en el componente):
+    const [open, setOpen] = useState(false);
+    const toggleOpen = () => setOpen((prev) => !prev);
 
-    Después:
-
-   const [open, toggleOpen] = useToggle()
-    const toggle = () => setOpen(p => !p)
+  Después (la lógica vive en el hook):
+    const [open, toggleOpen] = useToggle();
 */
 
 const CustomHooksIntro = () => {
