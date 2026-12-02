@@ -25,3 +25,4 @@ dist-ssr
 
 # Soluciones que todavía no se suben
 src/exercises/custom-hooks/solved/
+src/exercises/context/solved/

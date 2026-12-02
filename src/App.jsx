@@ -6,6 +6,7 @@ import { RouterExercises } from "./exercises/react-router/RouterExercises";
 import { FormsExercises } from "./exercises/forms/FormsExercises";
 import { CounterExample } from "./exercises/use-state/CounterExample";
 import { CustomHooksExercises } from "./exercises/custom-hooks/CustomHooksExercises";
+import { ContextExercises } from "./exercises/context/ContextExercises";
 import { ExercisesLayout } from "./exercises/ExercisesLayout";
 import { ExercisesHome } from "./exercises/ExercisesHome";
 import { MainLayout } from "./layouts/MainLayout";
@@ -57,6 +58,7 @@ export const App = () => {
         <Route path="router/*" element={<RouterExercises />} />
         <Route path="formularios" element={<FormsExercises />} />
         <Route path="custom-hooks" element={<CustomHooksExercises />} />
+        <Route path="context" element={<ContextExercises />} />
       </Route>
     </Routes>
   );

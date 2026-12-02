@@ -47,7 +47,13 @@ docs/
 src/
 ├── main.jsx                  # Punto de entrada: BrowserRouter + <App />
 ├── App.jsx                   # Todas las rutas (tienda + ejercicios)
+├── api.js                    # URLs de las APIs (productos y usuarios)
 ├── assets/products.js        # Datos de productos de ejemplo
+├── hooks/                    # Custom hooks de la tienda
+│   ├── useFetch.js           # data + isLoading + error + AbortController
+│   ├── useDebounce.js        # Espera a que el valor deje de cambiar
+│   ├── useSearchParam.js     # Un parámetro de la URL como si fuera useState
+│   └── useForm.js            # Estado del formulario + validación
 ├── layouts/MainLayout.jsx    # Cabecera + <Outlet /> de la tienda
 ├── pages/                    # Páginas de la tienda (lógica a mano)
 │   ├── HomePage/
@@ -72,7 +78,8 @@ src/
     │   ├── Exercise1BasicForm.jsx
     │   └── Exercise2DynamicForm.jsx
     ├── react-router/         # /ejercicios/router (+ solved/)
-    └── custom-hooks/         # /ejercicios/custom-hooks
+    ├── custom-hooks/         # /ejercicios/custom-hooks
+    └── context/              # /ejercicios/context
         ├── CustomHooksExercises.jsx
         ├── CustomHookExample.jsx # Ejemplo resuelto con useCounter
         ├── Exercise1UseToggle.jsx

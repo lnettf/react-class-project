@@ -26,4 +26,9 @@ export const SECTIONS = [
     label: "Custom hooks",
     description: "Sacar lógica repetida a tus propios hooks: useCounter y useToggle.",
   },
+  {
+    to: "context",
+    label: "Context",
+    description: "Compartir datos sin pasar props: createContext, Provider, useContext y adiós al prop drilling.",
+  },
 ];
