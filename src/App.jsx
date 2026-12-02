@@ -11,35 +11,19 @@ import { ExercisesHome } from "./exercises/ExercisesHome";
 import { MainLayout } from "./layouts/MainLayout";
 import { HomePage } from "./pages/HomePage/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage/NotFoundPage";
-// TODO (fase 1): importa el resto de páginas de ./pages cuando las vayas usando
-// import { ProductsPage } from "./pages/ProductsPage/ProductsPage";
-// import { ProductDetailPage } from "./pages/ProductDetailPage/ProductDetailPage";
-// import { UsersPage } from "./pages/UsersPage/UsersPage";
-// import { UserDetailPage } from "./pages/UserDetailPage/UserDetailPage";
-// import { NewUserPage } from "./pages/NewUserPage/NewUserPage";
+import { ProductsPage } from "./pages/ProductsPage/ProductsPage";
+import { ProductDetailPage } from "./pages/ProductDetailPage/ProductDetailPage";
+import { UsersPage } from "./pages/UsersPage/UsersPage";
+import { UserDetailPage } from "./pages/UserDetailPage/UserDetailPage";
+import { NewUserPage } from "./pages/NewUserPage/NewUserPage";
 
 /*
-  PROYECTO · MI TIENDA  (enunciado completo en docs/PROYECTO.md)
+  PROYECTO · MI TIENDA — SOLUCIÓN
 
-  Este fichero tiene TODAS las rutas de la aplicación:
-    - Las de la TIENDA → las escribes tú (fase 1).
-    - Las de los EJERCICIOS → ya están hechas, no hace falta tocarlas.
-
-  Rutas de la tienda (todas dentro de <MainLayout />):
-    /                         → <HomePage />
-    /productos                → <ProductsPage />          (acepta ?q=)
-    /productos/:productId     → <ProductDetailPage />
-    /usuarios                 → <UsersPage />             (acepta ?q=)
-    /usuarios/nuevo           → <NewUserPage />
-    /usuarios/:userId         → <UserDetailPage />
-    cualquier otra            → <NotFoundPage />
-
-  Pistas:
-  - Ruta "layout": <Route element={<MainLayout />}> SIN path, con las páginas dentro.
-    MainLayout pinta la cabecera y un <Outlet /> donde aparece la página hija.
-  - La página de inicio del layout es <Route index ... />.
-  - ¿Choca "/usuarios/nuevo" con "/usuarios/:userId"? Pruébalo. React Router
-    elige la ruta más específica, así que el orden da igual.
+  - Ruta "layout" sin path: <MainLayout /> pinta la cabecera y un <Outlet />
+    donde aparece la página hija.
+  - "/usuarios/nuevo" y "/usuarios/:userId" no chocan: React Router elige
+    la ruta más específica, da igual el orden.
 */
 
 export const App = () => {
@@ -48,10 +32,15 @@ export const App = () => {
       {/* ───────── TIENDA ───────── */}
       <Route element={<MainLayout />}>
         <Route index element={<HomePage />} />
-        {/* TODO (fase 1): productos, detalle de producto, usuarios, nuevo usuario y detalle de usuario */}
+        <Route path="productos" element={<ProductsPage />} />
+        <Route path="productos/:productId" element={<ProductDetailPage />} />
+        <Route path="usuarios" element={<UsersPage />} />
+        <Route path="usuarios/nuevo" element={<NewUserPage />} />
+        <Route path="usuarios/:userId" element={<UserDetailPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
 
-      {/* ───────── EJERCICIOS (ya hechos) ───────── */}
+      {/* ───────── EJERCICIOS ───────── */}
       <Route path="/ejercicios" element={<ExercisesLayout />}>
         <Route index element={<ExercisesHome />} />
         <Route path="use-state" element={<CounterExample />} />
@@ -69,8 +58,6 @@ export const App = () => {
         <Route path="formularios" element={<FormsExercises />} />
         <Route path="custom-hooks" element={<CustomHooksExercises />} />
       </Route>
-
-      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 };
