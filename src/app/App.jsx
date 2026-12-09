@@ -10,7 +10,7 @@ import { ContextExercises } from "@/modules/exercises/context/ContextExercises";
 import { ExercisesLayout } from "@/modules/exercises/ExercisesLayout";
 import { ExercisesHome } from "@/modules/exercises/ExercisesHome";
 import { MainLayout } from "@/modules/core/layouts/MainLayout";
-import { HomePage } from "@/modules/core/pages/HomePage/HomePage";
+import { HomePage } from "@/modules/home/pages/HomePage/HomePage";
 import { NotFoundPage } from "@/modules/core/pages/NotFoundPage/NotFoundPage";
 import { ProductsPage } from "@/modules/products/pages/ProductsPage/ProductsPage";
 import { ProductDetailPage } from "@/modules/products/pages/ProductDetailPage/ProductDetailPage";

@@ -8,7 +8,7 @@ en la raíz (`/`) que junta todo lo anterior y añade algo nuevo: **formularios*
 
 | URL                       | Página                         | Fichero                        |
 | ------------------------- | ------------------------------ | ------------------------------ |
-| `/`                       | Inicio                         | `src/modules/core/pages/HomePage/HomePage.jsx`       |
+| `/`                       | Inicio                         | `src/modules/home/pages/HomePage/HomePage.jsx`       |
 | `/productos?q=`           | Listado + buscador             | `src/modules/products/pages/ProductsPage/ProductsPage.jsx`   |
 | `/productos/:productId`   | Detalle de producto            | `src/modules/products/pages/ProductDetailPage/ProductDetailPage.jsx` |
 | `/usuarios?q=`            | Listado + buscador             | `src/modules/users/pages/UsersPage/UsersPage.jsx`      |

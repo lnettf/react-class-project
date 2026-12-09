@@ -58,7 +58,9 @@ src/
     │   │   ├── useSearchParam.js # Un parámetro de la URL como si fuera useState
     │   │   └── useForm.js        # Estado del formulario + validación
     │   ├── layouts/MainLayout.jsx # Cabecera + <Outlet /> de la tienda
-    │   └── pages/            # HomePage, NotFoundPage
+    │   └── pages/            # NotFoundPage
+    ├── home/
+    │   └── pages/            # HomePage (portada de la tienda)
     ├── products/
     │   ├── api.js            # URL de la API de productos
     │   ├── components/       # ProductCard
