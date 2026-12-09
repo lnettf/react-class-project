@@ -1,5 +1,5 @@
 import { PRODUCTS_URL } from "../../api";
-import { useFetch } from "../../hooks/useFetch";
+import { useFetch } from "@/modules/core/hooks/useFetch";
 import { ProductCard } from "../../components/ProductCard/ProductCard";
 
 // Reto extra: otros productos de la misma categoría

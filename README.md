@@ -46,45 +46,43 @@ docs/
 └── PROYECTO.md               # Enunciado del proyecto
 src/
 ├── main.jsx                  # Punto de entrada: BrowserRouter + <App />
-├── App.jsx                   # Todas las rutas (tienda + ejercicios)
-├── api.js                    # URLs de las APIs (productos y usuarios)
-├── assets/products.js        # Datos de productos de ejemplo
-├── hooks/                    # Custom hooks de la tienda
-│   ├── useFetch.js           # data + isLoading + error + AbortController
-│   ├── useDebounce.js        # Espera a que el valor deje de cambiar
-│   ├── useSearchParam.js     # Un parámetro de la URL como si fuera useState
-│   └── useForm.js            # Estado del formulario + validación
-├── layouts/MainLayout.jsx    # Cabecera + <Outlet /> de la tienda
-├── pages/                    # Páginas de la tienda (lógica a mano)
-│   ├── HomePage/
-│   ├── ProductsPage/
-│   ├── ProductDetailPage/
-│   ├── UsersPage/
-│   ├── UserDetailPage/
-│   ├── NewUserPage/          # Formulario con useState de objeto
-│   └── NotFoundPage/
-├── components/               # Componentes reutilizables
-│   ├── ProductList.jsx
-│   └── Product/
-└── exercises/
-    ├── Exercises.module.css  # Estilos compartidos por todos los ejercicios
-    ├── ExercisesLayout.jsx   # Menú común de /ejercicios
-    ├── ExercisesHome.jsx     # Portada de /ejercicios
-    ├── sections.js           # Lista de secciones (menú + portada)
-    ├── use-state/            # /ejercicios/use-state (contador)
-    ├── use-effect/           # /ejercicios/use-effect (+ solved/)
-    ├── forms/                # /ejercicios/formularios
-    │   ├── FormsExercises.jsx
-    │   ├── Exercise1BasicForm.jsx
-    │   └── Exercise2DynamicForm.jsx
-    ├── react-router/         # /ejercicios/router (+ solved/)
-    ├── custom-hooks/         # /ejercicios/custom-hooks
-    └── context/              # /ejercicios/context
-        ├── CustomHooksExercises.jsx
-        ├── CustomHookExample.jsx # Ejemplo resuelto con useCounter
-        ├── Exercise1UseToggle.jsx
-        └── hooks/useCounter.js
+├── app/
+│   ├── App.jsx               # Todas las rutas (tienda + ejercicios)
+│   └── index.css
+└── modules/                  # Screaming architecture: una carpeta por dominio
+    ├── core/                 # Lo compartido por varios módulos
+    │   ├── components/       # BackButton, FetchStatus, SearchBar
+    │   ├── hooks/
+    │   │   ├── useFetch.js       # data + isLoading + error + AbortController
+    │   │   ├── useDebounce.js    # Espera a que el valor deje de cambiar
+    │   │   ├── useSearchParam.js # Un parámetro de la URL como si fuera useState
+    │   │   └── useForm.js        # Estado del formulario + validación
+    │   ├── layouts/MainLayout.jsx # Cabecera + <Outlet /> de la tienda
+    │   └── pages/            # HomePage, NotFoundPage
+    ├── products/
+    │   ├── api.js            # URL de la API de productos
+    │   ├── components/       # ProductCard
+    │   └── pages/            # ProductsPage, ProductDetailPage
+    ├── users/
+    │   ├── api.js            # URL de la API de usuarios
+    │   ├── components/       # Avatar, UserCard
+    │   └── pages/            # UsersPage, UserDetailPage, NewUserPage
+    └── exercises/
+        ├── Exercises.module.css  # Estilos compartidos por todos los ejercicios
+        ├── ExercisesLayout.jsx   # Menú común de /ejercicios
+        ├── ExercisesHome.jsx     # Portada de /ejercicios
+        ├── sections.js           # Lista de secciones (menú + portada)
+        ├── components/           # Product, ProductList (usados en use-effect)
+        ├── data/products.js      # Datos de productos de ejemplo
+        ├── use-state/            # /ejercicios/use-state (contador)
+        ├── use-effect/           # /ejercicios/use-effect (+ solved/)
+        ├── forms/                # /ejercicios/formularios (+ solved/)
+        ├── react-router/         # /ejercicios/router (+ solved/)
+        ├── custom-hooks/         # /ejercicios/custom-hooks
+        └── context/              # /ejercicios/context (+ solved/)
 ```
+
+Imports: dentro del mismo módulo, rutas relativas; entre módulos, el alias `@/` (apunta a `src/`), p. ej. `@/modules/core/hooks/useFetch`.
 
 Cada ejercicio tiene el enunciado y las pistas en el comentario de arriba del fichero.
 Busca los `TODO` para ver qué hay que completar. Las soluciones están en las carpetas `solved/`.

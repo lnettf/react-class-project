@@ -24,4 +24,4 @@ dist-ssr
 *.sw?
 
 # Soluciones que todavía no se suben
-src/exercises/custom-hooks/solved/
+src/modules/exercises/custom-hooks/solved/

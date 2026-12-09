@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { USERS_URL } from "../../api";
-import { useForm } from "../../hooks/useForm";
-import { ErrorMessage } from "../../components/FetchStatus/FetchStatus";
+import { useForm } from "@/modules/core/hooks/useForm";
+import { ErrorMessage } from "@/modules/core/components/FetchStatus/FetchStatus";
 import { UserForm } from "./UserForm";
 
 const INITIAL_FORM = {

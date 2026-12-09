@@ -1,22 +1,22 @@
 import { Route, Routes } from "react-router";
-import { ProductList } from "./components/ProductList";
-import { PRODUCTS_LIST } from "./assets/products";
-import { UseEffectExercises } from "./exercises/use-effect/UseEffectExercises";
-import { RouterExercises } from "./exercises/react-router/RouterExercises";
-import { FormsExercises } from "./exercises/forms/FormsExercises";
-import { CounterExample } from "./exercises/use-state/CounterExample";
-import { CustomHooksExercises } from "./exercises/custom-hooks/CustomHooksExercises";
-import { ContextExercises } from "./exercises/context/ContextExercises";
-import { ExercisesLayout } from "./exercises/ExercisesLayout";
-import { ExercisesHome } from "./exercises/ExercisesHome";
-import { MainLayout } from "./layouts/MainLayout";
-import { HomePage } from "./pages/HomePage/HomePage";
-import { NotFoundPage } from "./pages/NotFoundPage/NotFoundPage";
-import { ProductsPage } from "./pages/ProductsPage/ProductsPage";
-import { ProductDetailPage } from "./pages/ProductDetailPage/ProductDetailPage";
-import { UsersPage } from "./pages/UsersPage/UsersPage";
-import { UserDetailPage } from "./pages/UserDetailPage/UserDetailPage";
-import { NewUserPage } from "./pages/NewUserPage/NewUserPage";
+import { ProductList } from "@/modules/exercises/components/ProductList";
+import { PRODUCTS_LIST } from "@/modules/exercises/data/products";
+import { UseEffectExercises } from "@/modules/exercises/use-effect/UseEffectExercises";
+import { RouterExercises } from "@/modules/exercises/react-router/RouterExercises";
+import { FormsExercises } from "@/modules/exercises/forms/FormsExercises";
+import { CounterExample } from "@/modules/exercises/use-state/CounterExample";
+import { CustomHooksExercises } from "@/modules/exercises/custom-hooks/CustomHooksExercises";
+import { ContextExercises } from "@/modules/exercises/context/ContextExercises";
+import { ExercisesLayout } from "@/modules/exercises/ExercisesLayout";
+import { ExercisesHome } from "@/modules/exercises/ExercisesHome";
+import { MainLayout } from "@/modules/core/layouts/MainLayout";
+import { HomePage } from "@/modules/core/pages/HomePage/HomePage";
+import { NotFoundPage } from "@/modules/core/pages/NotFoundPage/NotFoundPage";
+import { ProductsPage } from "@/modules/products/pages/ProductsPage/ProductsPage";
+import { ProductDetailPage } from "@/modules/products/pages/ProductDetailPage/ProductDetailPage";
+import { UsersPage } from "@/modules/users/pages/UsersPage/UsersPage";
+import { UserDetailPage } from "@/modules/users/pages/UserDetailPage/UserDetailPage";
+import { NewUserPage } from "@/modules/users/pages/NewUserPage/NewUserPage";
 
 /*
   PROYECTO · MI TIENDA — SOLUCIÓN

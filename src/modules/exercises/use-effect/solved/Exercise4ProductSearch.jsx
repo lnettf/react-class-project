@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import styles from "../../Exercises.module.css";
-import { Product } from "../../../components/Product/Product";
+import { Product } from "../../components/Product/Product";
 
 /*
   EJERCICIO 4 — REPASO · Buscador de productos con debounce   ✅ SOLUCIÓN

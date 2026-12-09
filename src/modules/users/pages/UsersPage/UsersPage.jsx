@@ -1,11 +1,11 @@
 import { Link } from "react-router";
 import { USERS_URL } from "../../api";
-import { useFetch } from "../../hooks/useFetch";
-import { useDebounce } from "../../hooks/useDebounce";
-import { useSearchParam } from "../../hooks/useSearchParam";
+import { useFetch } from "@/modules/core/hooks/useFetch";
+import { useDebounce } from "@/modules/core/hooks/useDebounce";
+import { useSearchParam } from "@/modules/core/hooks/useSearchParam";
 import { UserCard } from "../../components/UserCard/UserCard";
-import { SearchBar } from "../../components/SearchBar/SearchBar";
-import { EmptyMessage, ErrorMessage, Loading } from "../../components/FetchStatus/FetchStatus";
+import { SearchBar } from "@/modules/core/components/SearchBar/SearchBar";
+import { EmptyMessage, ErrorMessage, Loading } from "@/modules/core/components/FetchStatus/FetchStatus";
 
 export const UsersPage = () => {
   const [search, setSearch] = useSearchParam("q");

@@ -1,8 +1,8 @@
 import { Link, useParams } from "react-router";
 import { PRODUCTS_URL } from "../../api";
-import { useFetch } from "../../hooks/useFetch";
-import { BackButton } from "../../components/BackButton/BackButton";
-import { ErrorMessage, Loading } from "../../components/FetchStatus/FetchStatus";
+import { useFetch } from "@/modules/core/hooks/useFetch";
+import { BackButton } from "@/modules/core/components/BackButton/BackButton";
+import { ErrorMessage, Loading } from "@/modules/core/components/FetchStatus/FetchStatus";
 import { RelatedProducts } from "./RelatedProducts";
 
 export const ProductDetailPage = () => {

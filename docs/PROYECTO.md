@@ -8,16 +8,16 @@ en la raíz (`/`) que junta todo lo anterior y añade algo nuevo: **formularios*
 
 | URL                       | Página                         | Fichero                        |
 | ------------------------- | ------------------------------ | ------------------------------ |
-| `/`                       | Inicio                         | `src/pages/HomePage/HomePage.jsx`       |
-| `/productos?q=`           | Listado + buscador             | `src/pages/ProductsPage/ProductsPage.jsx`   |
-| `/productos/:productId`   | Detalle de producto            | `src/pages/ProductDetailPage/ProductDetailPage.jsx` |
-| `/usuarios?q=`            | Listado + buscador             | `src/pages/UsersPage/UsersPage.jsx`      |
-| `/usuarios/nuevo`         | ⭐ Formulario de alta          | `src/pages/NewUserPage/NewUserPage.jsx`    |
-| `/usuarios/:userId`       | Detalle de usuario             | `src/pages/UserDetailPage/UserDetailPage.jsx` |
-| cualquier otra            | 404                            | `src/pages/NotFoundPage/NotFoundPage.jsx`   |
+| `/`                       | Inicio                         | `src/modules/core/pages/HomePage/HomePage.jsx`       |
+| `/productos?q=`           | Listado + buscador             | `src/modules/products/pages/ProductsPage/ProductsPage.jsx`   |
+| `/productos/:productId`   | Detalle de producto            | `src/modules/products/pages/ProductDetailPage/ProductDetailPage.jsx` |
+| `/usuarios?q=`            | Listado + buscador             | `src/modules/users/pages/UsersPage/UsersPage.jsx`      |
+| `/usuarios/nuevo`         | ⭐ Formulario de alta          | `src/modules/users/pages/NewUserPage/NewUserPage.jsx`    |
+| `/usuarios/:userId`       | Detalle de usuario             | `src/modules/users/pages/UserDetailPage/UserDetailPage.jsx` |
+| cualquier otra            | 404                            | `src/modules/core/pages/NotFoundPage/NotFoundPage.jsx`   |
 
-Todas se pintan dentro de `src/layouts/MainLayout.jsx` (cabecera + `<Outlet />`).
-Las rutas se escriben en `src/App.jsx`.
+Todas se pintan dentro de `src/modules/core/layouts/MainLayout.jsx` (cabecera + `<Outlet />`).
+Las rutas se escriben en `src/app/App.jsx`.
 
 Los ejercicios están en `/ejercicios`.
 
@@ -37,7 +37,7 @@ npm install -D tailwindcss @tailwindcss/vite
    // ...
    plugins: [react(), tailwindcss()],
    ```
-2. En la primera línea de `src/index.css`:
+2. En la primera línea de `src/app/index.css`:
    ```css
    @import "tailwindcss";
    ```
@@ -47,10 +47,10 @@ npm install -D tailwindcss @tailwindcss/vite
    ¿Por qué afecta a TODA la app aunque solo lo uses en la tienda?
 
 ### Fase 1 · Layout y rutas
-- `src/App.jsx`: rutas de la tienda dentro de una ruta "layout" (`<Route element={<MainLayout />}>`).
-- `src/layouts/MainLayout.jsx`: menú con `NavLink` (enlace activo, `end` en Inicio).
-- `src/pages/NotFoundPage/NotFoundPage.jsx`: 404 con enlace al inicio.
-- Repaso: `src/exercises/react-router/Exercise1Routes.jsx`.
+- `src/app/App.jsx`: rutas de la tienda dentro de una ruta "layout" (`<Route element={<MainLayout />}>`).
+- `src/modules/core/layouts/MainLayout.jsx`: menú con `NavLink` (enlace activo, `end` en Inicio).
+- `src/modules/core/pages/NotFoundPage/NotFoundPage.jsx`: 404 con enlace al inicio.
+- Repaso: `src/modules/exercises/react-router/Exercise1Routes.jsx`.
 
 ### Fase 2 · Productos
 - `ProductsPage`: dummyjson, búsqueda en la URL (`?q=`), debounce, AbortController.
@@ -71,7 +71,7 @@ npm install -D tailwindcss @tailwindcss/vite
 
 ### Fase 5 · Retos finales
 - Productos y usuarios repiten el mismo patrón de fetch (loading, error, abort).
-  Sácalo a un hook propio: `const { data, isLoading, error } = useFetch(url)` en `src/hooks/useFetch.js`.
+  Sácalo a un hook propio: `const { data, isLoading, error } = useFetch(url)` en `src/modules/core/hooks/useFetch.js`.
 - En el detalle de producto, enlaza a otros productos de la misma categoría
   (`https://dummyjson.com/products/category/<categoria>`).
 

@@ -1,10 +1,10 @@
 import { PRODUCTS_URL } from "../../api";
-import { useFetch } from "../../hooks/useFetch";
-import { useDebounce } from "../../hooks/useDebounce";
-import { useSearchParam } from "../../hooks/useSearchParam";
+import { useFetch } from "@/modules/core/hooks/useFetch";
+import { useDebounce } from "@/modules/core/hooks/useDebounce";
+import { useSearchParam } from "@/modules/core/hooks/useSearchParam";
 import { ProductCard } from "../../components/ProductCard/ProductCard";
-import { SearchBar } from "../../components/SearchBar/SearchBar";
-import { EmptyMessage, ErrorMessage, Loading } from "../../components/FetchStatus/FetchStatus";
+import { SearchBar } from "@/modules/core/components/SearchBar/SearchBar";
+import { EmptyMessage, ErrorMessage, Loading } from "@/modules/core/components/FetchStatus/FetchStatus";
 
 const LIMITS = ["6", "12", "24"];
 

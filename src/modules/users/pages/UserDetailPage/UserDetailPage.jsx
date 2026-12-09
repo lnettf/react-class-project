@@ -1,9 +1,9 @@
 import { useNavigate, useParams } from "react-router";
 import { USERS_URL } from "../../api";
-import { useFetch } from "../../hooks/useFetch";
+import { useFetch } from "@/modules/core/hooks/useFetch";
 import { Avatar } from "../../components/Avatar/Avatar";
-import { BackButton } from "../../components/BackButton/BackButton";
-import { ErrorMessage, Loading } from "../../components/FetchStatus/FetchStatus";
+import { BackButton } from "@/modules/core/components/BackButton/BackButton";
+import { ErrorMessage, Loading } from "@/modules/core/components/FetchStatus/FetchStatus";
 
 const buttonClass =
   "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40";
