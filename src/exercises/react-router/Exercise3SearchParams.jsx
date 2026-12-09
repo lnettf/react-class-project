@@ -52,7 +52,7 @@ export const Exercise3SearchParams = () => {
       try {
         const url = `${USERS_URL}?q=${encodeURIComponent(search)}`;
         const res = await fetch(url, { signal: controller.signal });
-        if (!res.ok) throw new Error(`Error ${res.status} al cargar los usuarios`);
+        if (!res.ok) throw new Error(`Error ${res.status} while loading users`);
         setUsers(await res.json());
       } catch (err) {
         if (err.name === "AbortError") return;

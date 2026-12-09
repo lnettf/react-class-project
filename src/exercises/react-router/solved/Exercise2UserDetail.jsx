@@ -16,7 +16,7 @@ import styles from "../../Exercises.module.css";
     si navegas de /ejercicios/router/2/1 a /ejercicios/router/2/2 el componente NO se desmonta,
     solo cambia userId y el efecto se vuelve a ejecutar.
   - useNavigate() para navegar desde código: navigate(-1) = botón "atrás".
-  - /ejercicios/router/2/999 → la API devuelve 404 → mostramos "Usuario no encontrado".
+  - /ejercicios/router/2/999 → la API devuelve 404 → mostramos "User not found".
 */
 
 const BASE = "/ejercicios/router/2";
@@ -32,7 +32,7 @@ const UserList = () => {
       try {
         const res = await fetch(USERS_URL);
         if (!res.ok) {
-          throw new Error(`Error ${res.status} al cargar los usuarios`);
+          throw new Error(`Error ${res.status} while loading users`);
         }
         setUsers(await res.json());
       } catch (err) {
@@ -77,7 +77,7 @@ const UserDetail = () => {
       setError(null);
       try {
         const res = await fetch(`${USERS_URL}/${userId}`, { signal: controller.signal });
-        if (res.status === 404) throw new Error("Usuario no encontrado");
+        if (res.status === 404) throw new Error("User not found");
         if (!res.ok) throw new Error(`Error ${res.status}`);
         setUser(await res.json());
       } catch (err) {

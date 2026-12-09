@@ -17,7 +17,7 @@ import styles from "../Exercises.module.css";
      b. Pide https://jsonplaceholder.typicode.com/users/<id> y muestra
         nombre, email, teléfono, ciudad (address.city) y empresa (company.name).
      c. Muestra "Cargando..." y los errores. Si la API devuelve 404,
-        el mensaje debe ser "Usuario no encontrado" (prueba /ejercicios/router/2/999).
+        el mensaje debe ser "User not found" (prueba /ejercicios/router/2/999).
   4. Añade un botón "← Atrás" que use useNavigate().
 
   Pistas:
@@ -43,7 +43,7 @@ const UserList = () => {
       try {
         const res = await fetch(USERS_URL);
         if (!res.ok) {
-          throw new Error(`Error ${res.status} al cargar los usuarios`);
+          throw new Error(`Error ${res.status} while loading users`);
         }
         setUsers(await res.json());
       } catch (err) {

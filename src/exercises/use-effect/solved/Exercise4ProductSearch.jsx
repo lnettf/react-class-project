@@ -52,7 +52,7 @@ export const Exercise4ProductSearch = () => {
       try {
         const url = `${SEARCH_URL}?q=${encodeURIComponent(debouncedSearch)}&limit=12`;
         const res = await fetch(url, { signal: controller.signal });
-        if (!res.ok) throw new Error(`Error ${res.status} al buscar productos`);
+        if (!res.ok) throw new Error(`Error ${res.status} while searching products`);
 
         const data = await res.json();
         setProducts(data.products);

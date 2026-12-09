@@ -28,7 +28,7 @@ import styles from "../Exercises.module.css";
 
   Reto extra:
   - Si alguien usa useAuth() fuera del Provider, lanza un error con un mensaje claro:
-      if (!context) throw new Error("useAuth tiene que usarse dentro de <AuthProvider>");
+      if (!context) throw new Error("useAuth must be used within an <AuthProvider>");
 */
 
 // TODO 1: const AuthContext = ...

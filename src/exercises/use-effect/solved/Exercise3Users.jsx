@@ -54,7 +54,7 @@ export const Exercise3Users = () => {
 
         // fetch NO lanza error con un 404/500: lo lanzamos nosotros
         if (!res.ok) {
-          throw new Error(`Error ${res.status} al cargar los usuarios`);
+          throw new Error(`Error ${res.status} while loading users`);
         }
 
         setUsers(await res.json());

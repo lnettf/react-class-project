@@ -47,7 +47,7 @@ export const NewUserPage = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values),
       });
-      if (!res.ok) throw new Error(`Error ${res.status} al crear el usuario`);
+      if (!res.ok) throw new Error(`Error ${res.status} while creating the user`);
       // jsonplaceholder no guarda nada de verdad: siempre devuelve id 11
       setCreatedUser(await res.json());
       reset();
