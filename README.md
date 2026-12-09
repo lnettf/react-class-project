@@ -17,6 +17,7 @@ Abre la URL que aparece en la terminal (normalmente http://localhost:5173).
 | `npm run build`   | Genera la versión de producción       |
 | `npm run preview` | Sirve la versión de producción        |
 | `npm run lint`    | Revisa el código con Oxlint           |
+| `npm run typecheck` | Revisa los tipos de TypeScript (Vite no lo hace) |
 
 ## Proyecto: Mi tienda
 
@@ -38,12 +39,16 @@ Enunciado y fases: [docs/PROYECTO.md](docs/PROYECTO.md)
 | `/ejercicios/router`      | Introducción y ejercicios de React Router       |
 | `/ejercicios/formularios` | Ejercicios de formularios                       |
 | `/ejercicios/custom-hooks`| Ejemplo y ejercicio de custom hooks             |
+| `/ejercicios/context`     | Ejemplo y ejercicios de Context                 |
+| `/ejercicios/typescript`  | Ejercicios de TypeScript y TS en React          |
 
 ## Estructura
 
 ```
 docs/
-└── PROYECTO.md               # Enunciado del proyecto
+├── PROYECTO.md               # Enunciado del proyecto
+└── TYPESCRIPT.md             # Práctica: migrar la tienda a TypeScript
+tsconfig.json                 # strict + allowJs (se pueden mezclar .js y .ts)
 src/
 ├── main.jsx                  # Punto de entrada: BrowserRouter + <App />
 ├── app/
@@ -81,7 +86,8 @@ src/
         ├── forms/                # /ejercicios/formularios (+ solved/)
         ├── react-router/         # /ejercicios/router (+ solved/)
         ├── custom-hooks/         # /ejercicios/custom-hooks
-        └── context/              # /ejercicios/context (+ solved/)
+        ├── context/              # /ejercicios/context (+ solved/)
+        └── typescript/           # /ejercicios/typescript (.ts y .tsx)
 ```
 
 Imports: dentro del mismo módulo, rutas relativas; entre módulos, el alias `@/` (apunta a `src/`), p. ej. `@/modules/core/hooks/useFetch`.
@@ -122,6 +128,20 @@ Busca los `TODO` para ver qué hay que completar. Las soluciones están en las c
 | ------- | ----------- | ---------------------------------------------------------------------- |
 | Ejemplo | useCounter  | Qué es un custom hook, parámetros, cada uso tiene su propio estado     |
 | 1       | useToggle   | Extraer lógica repetida (tres `useState` iguales) a un hook propio     |
+
+### TypeScript (`/ejercicios/typescript`)
+
+Los errores de tipos se ven en el editor o con `npm run typecheck`. Cada ejercicio
+empieza con errores y está terminado cuando su fichero llega a **0 errores**.
+
+| #        | Ejercicio                          | Qué se practica                                                        |
+| -------- | ---------------------------------- | ---------------------------------------------------------------------- |
+| 1        | Tipos básicos (`.ts`)              | Tipos primitivos, arrays, opcionales, `interface` vs `type`, `extends` / `&`, narrowing, quitar `any` |
+| 2        | Uniones de literales (`.ts`)       | `"a" \| "b"`, `Record`, `as const` + `typeof X[number]`, uniones discriminadas, `never` |
+| 3        | Genéricos (`.ts`)                  | `<T>`, `K extends keyof T`, `ApiResponse<T>`, `Partial`, `Pick`, `Omit`, `Readonly`, `ReturnType` |
+| 4        | Props, useState y eventos (`.tsx`) | Tipar props y `children`, `useState<User \| null>`, `ChangeEvent`, `FormEvent` |
+| 5        | Context + useReducer (`.tsx`)      | Acciones como unión discriminada, reducer tipado, `createContext<T \| null>` + hook que lanza error |
+| Práctica | Migrar NettShop                    | Guía paso a paso: [docs/TYPESCRIPT.md](docs/TYPESCRIPT.md)              |
 
 ## APIs que usamos
 

@@ -25,3 +25,4 @@ dist-ssr
 
 # Soluciones que todavía no se suben
 src/modules/exercises/custom-hooks/solved/
+src/modules/exercises/typescript/solved/

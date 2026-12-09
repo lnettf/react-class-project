@@ -31,4 +31,9 @@ export const SECTIONS = [
     label: "Context",
     description: "Compartir datos sin pasar props: createContext, Provider, useContext y adiós al prop drilling.",
   },
+  {
+    to: "typescript",
+    label: "TypeScript",
+    description: "Tipos, interface, uniones, genéricos y utility types; props, estado, eventos, Context y reducer tipados.",
+  },
 ];

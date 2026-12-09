@@ -7,6 +7,7 @@ import { FormsExercises } from "@/modules/exercises/forms/FormsExercises";
 import { CounterExample } from "@/modules/exercises/use-state/CounterExample";
 import { CustomHooksExercises } from "@/modules/exercises/custom-hooks/CustomHooksExercises";
 import { ContextExercises } from "@/modules/exercises/context/ContextExercises";
+import { TypeScriptExercises } from "@/modules/exercises/typescript/TypeScriptExercises";
 import { ExercisesLayout } from "@/modules/exercises/ExercisesLayout";
 import { ExercisesHome } from "@/modules/exercises/ExercisesHome";
 import { MainLayout } from "@/modules/core/layouts/MainLayout";
@@ -59,6 +60,7 @@ export const App = () => {
         <Route path="formularios" element={<FormsExercises />} />
         <Route path="custom-hooks" element={<CustomHooksExercises />} />
         <Route path="context" element={<ContextExercises />} />
+        <Route path="typescript" element={<TypeScriptExercises />} />
       </Route>
     </Routes>
   );
